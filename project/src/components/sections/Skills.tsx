@@ -1,25 +1,22 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Code2, Database, GitBranch, LayoutGrid, Monitor, Server, Wrench } from "lucide-react";
 import { skills, skillCategories, SkillCategory } from "../../data/skills";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "../ui/AnimatedSection";
-import { GlassCard, GradientText, SectionHeader } from "../ui/GlassCard";
+import { GlassCard, SectionHeader } from "../ui/GlassCard";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import FloatingShapes from "../ui/FloatingShapes";
-import { TechIcon } from "../ui/TechIcon";
 
-const SkillBar: React.FC<{ name: string; level: number; color: string; icon: string; delay?: number }> = ({ name, level, icon, delay = 0 }) => {
+const SkillBar: React.FC<{ name: string; level: number; delay?: number }> = ({ name, level, delay = 0 }) => {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
   return (
     <div ref={ref as React.RefObject<HTMLDivElement>} className="group">
       <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2">
-          <TechIcon name={icon} size={18} />
-          <span className="text-sm text-dm-text font-mono font-medium">{name}</span>
-        </div>
+        <span className="text-sm text-dm-text font-medium">{name}</span>
         <motion.span className="text-xs text-dm-text-muted font-mono" initial={{ opacity: 0 }} animate={isVisible ? { opacity: 1 } : { opacity: 0 }} transition={{ delay: delay + 0.5 }}>{level}%</motion.span>
       </div>
       <div className="h-1.5 bg-dm-surface rounded-full overflow-hidden">
-        <motion.div className="h-full rounded-full bg-gradient-to-r from-dm-cyan to-dm-purple" initial={{ width: 0 }} animate={isVisible ? { width: `${level}%` } : { width: 0 }} transition={{ duration: 1, delay, ease: [0.25, 0.46, 0.45, 0.94] }} />
+        <motion.div className="h-full rounded-full bg-dm-accent" initial={{ width: 0 }} animate={isVisible ? { width: `${level}%` } : { width: 0 }} transition={{ duration: 1, delay, ease: [0.25, 0.46, 0.45, 0.94] }} />
       </div>
     </div>
   );
@@ -44,52 +41,56 @@ const LangBar: React.FC<{ lang: string; pct: number; color: string; index: numbe
 };
 
 const TechPill: React.FC<{ skill: typeof skills[0] }> = ({ skill }) => (
-  <motion.div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-dm-card/60 border border-dm-border hover:border-dm-cyan/30 hover:bg-dm-card/80 transition-all duration-200 cursor-default group" whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.98 }}>
-    <TechIcon name={skill.icon} size={22} />
+  <motion.div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-dm-card/60 border border-dm-border hover:border-dm-accent/30 hover:bg-dm-card/80 transition-all duration-200 cursor-default group" whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.98 }}>
     <div>
-      <p className="text-dm-text text-xs font-mono font-medium">{skill.name}</p>
+      <p className="text-dm-text text-sm font-medium">{skill.name}</p>
       <div className="flex items-center gap-1 mt-0.5">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className={`w-1 h-1 rounded-full ${i < Math.round(skill.level / 20) ? "bg-dm-cyan" : "bg-dm-border"}`} />
+          <div key={i} className={`w-1 h-1 rounded-full ${i < Math.round(skill.level / 20) ? "bg-dm-accent" : "bg-dm-border"}`} />
         ))}
       </div>
     </div>
   </motion.div>
 );
 
+const categoryIcons = { languages: Code2, backend: Server, frontend: Monitor, data: Database, devops: GitBranch, tools: Wrench };
+const categories = [
+  { key: "all", label: "All", Icon: LayoutGrid },
+  ...(Object.keys(skillCategories) as SkillCategory[]).map((key) => ({
+    key,
+    label: skillCategories[key],
+    Icon: categoryIcons[key],
+  })),
+] as const;
+
 const Skills: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<SkillCategory | "all">("all");
-
-  const categories: Array<{ key: SkillCategory | "all"; label: string; icon: string; isEmoji?: boolean }> = [
-    { key: "all", label: "All", icon: "✦", isEmoji: true },
-    ...Object.entries(skillCategories).map(([key, val]) => ({ key: key as SkillCategory, label: val.label, icon: val.icon })),
-  ];
 
   const filtered = activeCategory === "all" ? skills : skills.filter((s) => s.category === activeCategory);
 
   return (
     <section id="skills" className="py-24 relative overflow-hidden">
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-dm-cyan/5 rounded-full blur-[120px]" />
+        <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-dm-accent/5 rounded-full blur-[120px]" />
         <div className="absolute bottom-0 left-1/4 w-[300px] h-[300px] bg-dm-purple/5 rounded-full blur-[100px]" />
       </div>
       <FloatingShapes section="skills" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection>
-          <SectionHeader tag="Technical Skills" title={<>My <GradientText>Tech Stack</GradientText></>} subtitle="Skills extracted from GitHub projects and professional experience, with proficiency levels estimated from project complexity and usage frequency." />
+          <SectionHeader tag="Technical Skills" title="My Tech Stack" subtitle="Skills extracted from GitHub projects and professional experience, with proficiency levels estimated from project complexity and usage frequency." />
         </AnimatedSection>
 
         <AnimatedSection delay={0.1}>
           <div className="flex flex-wrap gap-2 justify-center mb-12">
-            {categories.map((cat) => (
-              <motion.button key={cat.key} onClick={() => setActiveCategory(cat.key)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-sm transition-all duration-200 ${
-                  activeCategory === cat.key
-                    ? "bg-gradient-to-r from-dm-cyan to-dm-purple text-white shadow-[0_0_16px_rgba(0,170,255,0.3)]"
-                    : "bg-dm-card/60 border border-dm-border text-dm-text-dim hover:text-dm-text hover:border-dm-cyan/30"
+            {categories.map(({ key, label, Icon }) => (
+              <motion.button key={key} onClick={() => setActiveCategory(key)} aria-pressed={activeCategory === key} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
+                  activeCategory === key
+                    ? "button-primary border-transparent"
+                    : "bg-dm-card/60 border-dm-border text-dm-text-dim hover:text-dm-text hover:border-dm-accent/30"
                 }`}>
-                {cat.isEmoji ? <span>{cat.icon}</span> : <TechIcon name={cat.icon} size={16} />}{cat.label}
+                <Icon size={16} aria-hidden="true" />{label}
               </motion.button>
             ))}
           </div>
@@ -100,7 +101,7 @@ const Skills: React.FC = () => {
             {[0, 1].map((col) => (
               <GlassCard key={col} className="p-6 space-y-5">
                 {filtered.filter((_, i) => i % 2 === col).map((skill, i) => (
-                  <SkillBar key={skill.name} name={skill.name} level={skill.level} icon={skill.icon} color={skill.color} delay={i * 0.08} />
+                  <SkillBar key={skill.name} name={skill.name} level={skill.level} delay={i * 0.08} />
                 ))}
               </GlassCard>
             ))}

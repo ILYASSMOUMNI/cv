@@ -1,33 +1,36 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Award, Calendar, ChevronDown, ChevronUp, Trophy } from "lucide-react";
+import { Award, BadgeCheck, Briefcase, Calendar, ChevronDown, ChevronUp, GraduationCap, Trophy } from "lucide-react";
 import { experiences, certificates } from "../../data/experience";
-import { AnimatedSection, StaggerContainer, StaggerItem } from "../ui/AnimatedSection";
-import { GlassCard, GradientText, SectionHeader, Badge } from "../ui/GlassCard";
-import { cn, formatDate } from "../../lib/utils";
+import { AnimatedSection } from "../ui/AnimatedSection";
+import { GlassCard, SectionHeader, Badge } from "../ui/GlassCard";
+import { formatDate } from "../../lib/utils";
 import FloatingShapes from "../ui/FloatingShapes";
+
+const timelineIcons = { education: GraduationCap, work: Briefcase, certification: Award };
 
 const TimelineItem: React.FC<{ experience: typeof experiences[0]; index: number; isLast: boolean }> = ({ experience, index, isLast }) => {
   const [expanded, setExpanded] = useState(false);
+  const Icon = timelineIcons[experience.type];
   return (
-    <div className="relative flex gap-6">
+    <div className="relative flex gap-3 sm:gap-6">
       {!isLast && <div className="absolute left-5 top-12 bottom-0 w-px bg-gradient-to-b from-dm-border to-transparent" />}
       <motion.div initial={{ scale: 0, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ delay: index * 0.15, type: "spring", stiffness: 200 }}
-        className={`relative z-10 flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br ${experience.color} flex items-center justify-center text-lg shadow-lg`}>
-        {experience.icon}
+        className="icon-tile relative z-10 w-10 h-10 rounded-xl">
+        <Icon size={19} aria-hidden="true" />
       </motion.div>
-      <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.15 + 0.1, duration: 0.5 }} className="flex-1 pb-10">
+      <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.15 + 0.1, duration: 0.5 }} className="min-w-0 flex-1 pb-10">
         <GlassCard className="p-5" hover>
-          <div className="flex items-start justify-between gap-4 mb-3">
+          <div className="flex flex-col items-start justify-between gap-2 mb-3 sm:flex-row sm:gap-4">
             <div>
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex flex-wrap items-center gap-2 mb-1">
                 <Badge variant={experience.type === "education" ? "primary" : experience.type === "work" ? "success" : "warning"} size="sm">
                   {experience.type === "education" ? "Education" : experience.type === "work" ? "Project" : "Certification"}
                 </Badge>
                 {experience.endYear === null && <Badge variant="glass" size="sm">Present</Badge>}
               </div>
               <h3 className="text-dm-text font-semibold text-lg leading-tight">{experience.title}</h3>
-              <p className="text-dm-cyan font-mono text-sm mt-0.5">{experience.organization}</p>
+              <p className="text-dm-text-dim text-sm mt-0.5">{experience.organization}</p>
             </div>
             <div className="flex items-center gap-1.5 text-dm-text-muted text-xs font-mono whitespace-nowrap mt-1">
               <Calendar size={12} />{experience.period}
@@ -46,7 +49,7 @@ const TimelineItem: React.FC<{ experience: typeof experiences[0]; index: number;
             )}
           </AnimatePresence>
           {experience.description.length >= 120 && (
-            <button onClick={() => setExpanded(!expanded)} className="flex items-center gap-1 text-xs text-dm-text-muted hover:text-dm-cyan font-mono mt-2 transition-colors">
+            <button onClick={() => setExpanded(!expanded)} className="flex items-center gap-1 text-xs text-dm-text-muted hover:text-dm-accent font-mono mt-2 transition-colors">
               {expanded ? <><ChevronUp size={12} /> Less</> : <><ChevronDown size={12} /> Read more</>}
             </button>
           )}
@@ -57,15 +60,15 @@ const TimelineItem: React.FC<{ experience: typeof experiences[0]; index: number;
 };
 
 const CertCard: React.FC<{ cert: typeof certificates[0] }> = ({ cert }) => (
-  <GlassCard className="p-5 flex flex-col gap-3" gradient="from-dm-cyan to-dm-purple" glowColor="cyan">
+  <GlassCard className="p-5 flex flex-col gap-3">
     <div className="flex items-start gap-3">
-      <div className="w-10 h-10 rounded-xl bg-dm-cyan/10 border border-dm-cyan/30 flex items-center justify-center text-xl flex-shrink-0">{cert.icon}</div>
+      <div className="icon-tile w-10 h-10 rounded-xl"><BadgeCheck size={19} aria-hidden="true" /></div>
       <div className="flex-1 min-w-0">
         <h3 className="text-dm-text font-semibold text-sm leading-tight">{cert.name}</h3>
-        <p className="text-dm-cyan font-mono text-xs mt-0.5 truncate">{cert.organization}</p>
+        <p className="text-dm-text-dim text-sm mt-0.5">{cert.organization}</p>
       </div>
       {cert.grade && (
-        <div className="flex items-center gap-1 bg-emerald-950/60 text-emerald-400 px-2 py-0.5 rounded-full text-xs font-mono border border-emerald-700/40 flex-shrink-0">
+        <div className="flex items-center gap-1 bg-emerald-950/60 text-dm-emerald px-2 py-0.5 rounded-full text-xs font-mono border border-emerald-700/40 flex-shrink-0">
           <Trophy size={10} />{cert.grade}
         </div>
       )}
@@ -81,13 +84,13 @@ const CertCard: React.FC<{ cert: typeof certificates[0] }> = ({ cert }) => (
 const Experience: React.FC = () => (
   <section id="experience" className="py-24 relative overflow-hidden">
     <div className="absolute inset-0 -z-10">
-      <div className="absolute top-1/3 right-0 w-[400px] h-[400px] bg-dm-cyan/5 rounded-full blur-[120px]" />
+      <div className="absolute top-1/3 right-0 w-[400px] h-[400px] bg-dm-accent/5 rounded-full blur-[120px]" />
       <div className="absolute bottom-1/3 left-0 w-[300px] h-[300px] bg-dm-purple/5 rounded-full blur-[100px]" />
     </div>
     <FloatingShapes section="experience" />
     <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <AnimatedSection>
-        <SectionHeader tag="Experience" title={<>My <GradientText>Journey</GradientText></>} subtitle="Education, projects, and professional milestones that shaped my engineering mindset." />
+        <SectionHeader tag="Experience" title="My Journey" subtitle="Education, projects, and professional milestones that shaped my engineering mindset." />
       </AnimatedSection>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2">
@@ -105,7 +108,7 @@ const Experience: React.FC = () => (
         <div>
           <AnimatedSection direction="right" delay={0.2}>
             <div className="flex items-center gap-3 mb-8">
-              <Award size={16} className="text-dm-cyan" />
+              <Award size={16} className="text-dm-accent" />
               <span className="text-dm-text font-semibold">Certifications</span>
             </div>
             <div className="space-y-4">

@@ -40,10 +40,10 @@ export const profile = {
   },
 
   traits: [
-    { label: "Data Analyst", icon: "📈" },
-    { label: "Data Engineer", icon: "🔧" },
-    { label: "Algo Trader", icon: "💹" },
-    { label: "Problem Solver", icon: "🧩" },
+    "Data Analyst",
+    "Data Engineer",
+    "Algo Trader",
+    "Problem Solver",
   ],
 
   stats: [

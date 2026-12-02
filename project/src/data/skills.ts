@@ -6,67 +6,65 @@ export interface Skill {
   name: string;
   level: number; // 0-100
   category: SkillCategory;
-  icon: string; // emoji or icon identifier
-  color: string; // tailwind color class
 }
 
 export type SkillCategory = "languages" | "backend" | "frontend" | "data" | "devops" | "tools";
 
-export const skillCategories: Record<SkillCategory, { label: string; icon: string; color: string }> = {
-  languages: { label: "Languages", icon: "python", color: "blue" },
-  backend: { label: "Backend", icon: "springboot", color: "violet" },
-  frontend: { label: "Frontend", icon: "react", color: "pink" },
-  data: { label: "Data & AI", icon: "pandas", color: "emerald" },
-  devops: { label: "DevOps", icon: "git", color: "orange" },
-  tools: { label: "Tools", icon: "vscode", color: "slate" },
+export const skillCategories: Record<SkillCategory, string> = {
+  languages: "Languages",
+  backend: "Backend",
+  frontend: "Frontend",
+  data: "Data & AI",
+  devops: "DevOps",
+  tools: "Tools",
 };
 
 export const skills: Skill[] = [
   // Languages
-  { name: "Python", level: 85, category: "languages", icon: "python", color: "yellow" },
-  { name: "Java", level: 80, category: "languages", icon: "java", color: "orange" },
-  { name: "JavaScript", level: 72, category: "languages", icon: "javascript", color: "yellow" },
-  { name: "TypeScript", level: 65, category: "languages", icon: "typescript", color: "blue" },
-  { name: "C#", level: 72, category: "languages", icon: "csharp", color: "violet" },
-  { name: "C++", level: 68, category: "languages", icon: "cpp", color: "blue" },
-  { name: "SQL", level: 82, category: "languages", icon: "sql", color: "blue" },
-  { name: "PHP", level: 60, category: "languages", icon: "php", color: "indigo" },
+  { name: "Python", level: 85, category: "languages" },
+  { name: "Java", level: 80, category: "languages" },
+  { name: "JavaScript", level: 72, category: "languages" },
+  { name: "TypeScript", level: 65, category: "languages" },
+  { name: "C#", level: 72, category: "languages" },
+  { name: "C++", level: 68, category: "languages" },
+  { name: "SQL", level: 82, category: "languages" },
+  { name: "PHP", level: 60, category: "languages" },
 
   // Backend
-  { name: "Spring Boot", level: 82, category: "backend", icon: "springboot", color: "green" },
-  { name: "Flask", level: 70, category: "backend", icon: "flask", color: "slate" },
-  { name: "REST APIs", level: 88, category: "backend", icon: "postman", color: "orange" },
-  { name: "MySQL", level: 80, category: "backend", icon: "mysql", color: "blue" },
-  { name: ".NET", level: 65, category: "backend", icon: "dotnet", color: "violet" },
-  { name: "Maven", level: 75, category: "backend", icon: "maven", color: "red" },
+  { name: "Spring Boot", level: 82, category: "backend" },
+  { name: "Flask", level: 70, category: "backend" },
+  { name: "REST APIs", level: 88, category: "backend" },
+  { name: "MySQL", level: 80, category: "backend" },
+  { name: ".NET", level: 65, category: "backend" },
+  { name: "Maven", level: 75, category: "backend" },
 
   // Frontend
-  { name: "React", level: 70, category: "frontend", icon: "react", color: "cyan" },
-  { name: "HTML/CSS", level: 85, category: "frontend", icon: "html", color: "orange" },
-  { name: "Tailwind CSS", level: 72, category: "frontend", icon: "tailwind", color: "cyan" },
-  { name: "Bootstrap", level: 75, category: "frontend", icon: "bootstrap", color: "violet" },
+  { name: "React", level: 70, category: "frontend" },
+  { name: "HTML/CSS", level: 85, category: "frontend" },
+  { name: "Tailwind CSS", level: 72, category: "frontend" },
+  { name: "Bootstrap", level: 75, category: "frontend" },
 
   // Data / AI
-  { name: "Pandas", level: 85, category: "data", icon: "pandas", color: "blue" },
-  { name: "NumPy", level: 80, category: "data", icon: "numpy", color: "blue" },
-  { name: "Matplotlib", level: 78, category: "data", icon: "matplotlib", color: "blue" },
-  { name: "Scikit-learn", level: 70, category: "data", icon: "scikitlearn", color: "orange" },
-  { name: "TensorFlow", level: 65, category: "data", icon: "tensorflow", color: "orange" },
-  { name: "OpenCV", level: 65, category: "data", icon: "opencv", color: "green" },
-  { name: "MetaTrader 5", level: 80, category: "data", icon: "metatrader", color: "cyan" },
+  { name: "Pandas", level: 85, category: "data" },
+  { name: "NumPy", level: 80, category: "data" },
+  { name: "Matplotlib", level: 78, category: "data" },
+  { name: "Scikit-learn", level: 70, category: "data" },
+  { name: "TensorFlow", level: 65, category: "data" },
+  { name: "OpenCV", level: 65, category: "data" },
+  { name: "MetaTrader 5", level: 80, category: "data" },
 
   // DevOps
-  { name: "Git", level: 88, category: "devops", icon: "git", color: "orange" },
-  { name: "Linux/Unix", level: 75, category: "devops", icon: "linux", color: "yellow" },
-  { name: "Azure", level: 65, category: "devops", icon: "azure", color: "blue" },
-  { name: "Docker", level: 55, category: "devops", icon: "docker", color: "blue" },
-  { name: "CI/CD", level: 62, category: "devops", icon: "cicd", color: "green" },
+  { name: "Git", level: 88, category: "devops" },
+  { name: "Linux/Unix", level: 75, category: "devops" },
+  { name: "Azure", level: 65, category: "devops" },
+  { name: "Docker", level: 55, category: "devops" },
+  { name: "CI/CD", level: 62, category: "devops" },
 
   // Tools
-  { name: "VS Code", level: 92, category: "tools", icon: "vscode", color: "blue" },
-  { name: "IntelliJ IDEA", level: 82, category: "tools", icon: "intellij", color: "violet" },
-  { name: "Postman", level: 80, category: "tools", icon: "postman", color: "orange" },
-  { name: "GitHub", level: 88, category: "tools", icon: "github", color: "slate" },
+  { name: "VS Code", level: 92, category: "tools" },
+  { name: "IntelliJ IDEA", level: 82, category: "tools" },
+  { name: "Postman", level: 80, category: "tools" },
+  { name: "GitHub", level: 88, category: "tools" },
 ];
 
 export const topSkills = skills.sort((a, b) => b.level - a.level).slice(0, 12);

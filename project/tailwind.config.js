@@ -4,21 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Dark Matter palette
+        // Foreground palette for the animated background
         dm: {
           bg:        '#000005',
-          surface:   '#07021a',
-          card:      '#0d0530',
-          border:    '#1a0f4a',
-          'border-bright': '#2d1a7a',
-          cyan:      '#00aaff',
-          'cyan-dim':'#0066cc',
+          surface:   '#0e121a',
+          card:      '#151a24',
+          border:    '#333d4e',
+          'border-bright': '#536278',
+          accent:    '#a7bedb',
           purple:    '#cc44ff',
-          'purple-dim': '#7722cc',
-          text:      '#e8e0ff',
-          'text-dim':'#8878b8',
-          'text-muted': '#4a3f78',
-          emerald:   '#00ff9d',
+          text:      '#f2f4f7',
+          'text-dim': '#c0c8d4',
+          'text-muted': '#a0adbf',
+          emerald:   '#8cc7ad',
         },
       },
       fontFamily: {

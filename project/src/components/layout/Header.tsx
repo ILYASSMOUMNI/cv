@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Linkedin, Menu, X, Code2 } from "lucide-react";
+import { Github, Linkedin, Menu, X } from "lucide-react";
 import { profile } from "../../data/profile";
 import { cn } from "../../lib/utils";
 
@@ -57,7 +57,7 @@ const Header: React.FC = () => {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         scrolled
-          ? "bg-dm-bg/80 backdrop-blur-xl border-b border-dm-border shadow-[0_1px_0_rgba(0,170,255,0.08)]"
+          ? "bg-dm-bg/80 backdrop-blur-xl border-b border-dm-border"
           : "bg-transparent"
       )}
     >
@@ -66,40 +66,30 @@ const Header: React.FC = () => {
           {/* Logo */}
           <motion.button
             onClick={() => scrollTo("hero")}
-            className="flex items-center gap-2 group"
+            className="text-left text-dm-text transition-colors hover:text-dm-accent"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-dm-cyan to-dm-purple flex items-center justify-center shadow-[0_0_12px_rgba(0,170,255,0.4)]">
-              <Code2 size={16} className="text-white" />
-            </div>
-            <div className="hidden sm:block">
-              <span className="text-dm-text font-bold text-sm font-mono tracking-tight">
-                {profile.name}
-              </span>
-              <p className="text-dm-text-dim text-xs font-mono leading-none mt-0.5">
-                Data Analyst
-              </p>
-            </div>
+            <span className="font-semibold tracking-tight">{profile.name}</span>
           </motion.button>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollTo(item.id)}
                 className={cn(
-                  "relative px-4 py-2 rounded-lg font-mono text-sm transition-colors duration-200",
+                  "relative px-4 py-2 rounded-lg text-sm transition-colors duration-200",
                   activeSection === item.id
-                    ? "text-dm-cyan"
+                    ? "text-dm-accent"
                     : "text-dm-text-dim hover:text-dm-text"
                 )}
               >
                 {activeSection === item.id && (
                   <motion.div
                     layoutId="activeNav"
-                    className="absolute inset-0 rounded-lg bg-dm-cyan/10 border border-dm-cyan/20"
+                    className="absolute inset-0 rounded-lg bg-dm-accent/10 border border-dm-accent/20"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -109,12 +99,12 @@ const Header: React.FC = () => {
           </nav>
 
           {/* Social + Hire Me */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <a
               href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-dm-text-dim hover:text-dm-cyan transition-colors duration-200 p-2 rounded-lg hover:bg-dm-cyan/10"
+              className="text-dm-text-dim hover:text-dm-accent transition-colors duration-200 p-2 rounded-lg hover:bg-dm-accent/10"
               aria-label="GitHub"
             >
               <Github size={18} />
@@ -123,7 +113,7 @@ const Header: React.FC = () => {
               href={profile.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-dm-text-dim hover:text-dm-cyan transition-colors duration-200 p-2 rounded-lg hover:bg-dm-cyan/10"
+              className="text-dm-text-dim hover:text-dm-accent transition-colors duration-200 p-2 rounded-lg hover:bg-dm-accent/10"
               aria-label="LinkedIn"
             >
               <Linkedin size={18} />
@@ -132,7 +122,7 @@ const Header: React.FC = () => {
               onClick={() => scrollTo("contact")}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="ml-1 px-4 py-2 rounded-lg bg-gradient-to-r from-dm-cyan to-dm-purple text-white text-sm font-medium font-mono hover:shadow-[0_0_20px_rgba(0,170,255,0.35)] transition-shadow duration-300"
+              className="ml-1 px-4 py-2 rounded-lg button-primary text-sm font-semibold"
             >
               Hire me
             </motion.button>
@@ -141,8 +131,9 @@ const Header: React.FC = () => {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-dm-text-dim hover:text-dm-text p-2 rounded-lg hover:bg-dm-card transition-colors"
+            className="lg:hidden text-dm-text-dim hover:text-dm-text p-2 rounded-lg hover:bg-dm-card transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
           >
             <AnimatePresence mode="wait">
               {isMenuOpen ? (
@@ -167,7 +158,7 @@ const Header: React.FC = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="md:hidden overflow-hidden"
+            className="lg:hidden overflow-hidden"
           >
             <div className="bg-dm-bg/95 backdrop-blur-xl border-t border-dm-border px-4 py-4">
               <nav className="flex flex-col gap-1 mb-4">
@@ -179,9 +170,9 @@ const Header: React.FC = () => {
                     transition={{ delay: i * 0.05 }}
                     onClick={() => scrollTo(item.id)}
                     className={cn(
-                      "text-left px-4 py-3 rounded-xl font-mono text-sm transition-colors duration-200",
+                      "text-left px-4 py-3 rounded-xl text-sm transition-colors duration-200",
                       activeSection === item.id
-                        ? "bg-dm-cyan/10 text-dm-cyan border border-dm-cyan/20"
+                        ? "bg-dm-accent/10 text-dm-accent border border-dm-accent/20"
                         : "text-dm-text-dim hover:text-dm-text hover:bg-dm-card"
                     )}
                   >
@@ -190,13 +181,13 @@ const Header: React.FC = () => {
                 ))}
               </nav>
               <div className="flex items-center gap-3 pt-4 border-t border-dm-border">
-                <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="text-dm-text-dim hover:text-dm-cyan p-2 rounded-lg hover:bg-dm-card transition-colors">
+                <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="text-dm-text-dim hover:text-dm-accent p-2 rounded-lg hover:bg-dm-card transition-colors">
                   <Github size={20} />
                 </a>
-                <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-dm-text-dim hover:text-dm-cyan p-2 rounded-lg hover:bg-dm-card transition-colors">
+                <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-dm-text-dim hover:text-dm-accent p-2 rounded-lg hover:bg-dm-card transition-colors">
                   <Linkedin size={20} />
                 </a>
-                <button onClick={() => scrollTo("contact")} className="ml-auto px-4 py-2 rounded-lg bg-gradient-to-r from-dm-cyan to-dm-purple text-white text-sm font-medium font-mono">
+                <button onClick={() => scrollTo("contact")} className="ml-auto px-4 py-2 rounded-lg button-primary text-sm font-semibold">
                   Hire me
                 </button>
               </div>

@@ -37,18 +37,28 @@
   }
 
   body {
-    background-color: #000005;
-    color: #e8e0ff;
+    @apply bg-dm-bg text-dm-text;
     overflow-x: hidden;
-    font-weight: 500;
+    font-weight: 400;
   }
 
   /* Scrollbar */
   ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: #07021a; }
-  ::-webkit-scrollbar-thumb { background: #2d1a7a; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #00aaff; }
-  ::selection { background: rgba(0, 170, 255, 0.25); color: #e8e0ff; }
+  ::-webkit-scrollbar-track { @apply bg-dm-surface; }
+  ::-webkit-scrollbar-thumb { @apply bg-dm-border-bright; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-dm-accent; }
+  ::selection { @apply bg-dm-accent text-dm-surface; }
+  :focus-visible { @apply outline outline-2 outline-offset-4 outline-dm-accent; }
+}
+
+@layer components {
+  .button-primary {
+    @apply bg-dm-text text-dm-surface transition-colors hover:bg-dm-accent;
+  }
+
+  .icon-tile {
+    @apply inline-flex shrink-0 items-center justify-center border border-dm-border bg-dm-surface text-dm-accent;
+  }
 }
 
 /* ============================================================
@@ -76,16 +86,4 @@
     animation-delay: 2s;
   }
 
-  /* Glass card — dark matter flavour */
-  .dm-glass {
-    background: rgba(13, 5, 48, 0.55);
-    border: 1px solid rgba(45, 26, 122, 0.6);
-    backdrop-filter: blur(16px) saturate(1.6);
-  }
-
-  .dm-glass-hover:hover {
-    background: rgba(13, 5, 48, 0.75);
-    border-color: rgba(0, 170, 255, 0.35);
-    box-shadow: 0 0 24px rgba(0, 170, 255, 0.1), 0 8px 32px rgba(0,0,0,0.5);
-  }
 }

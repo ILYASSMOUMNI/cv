@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Github, Star, Users, BookOpen, Activity, Cpu, TrendingUp, Code2, Zap } from "lucide-react";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "../ui/AnimatedSection";
-import { GlassCard, GradientText, SectionHeader } from "../ui/GlassCard";
+import { GlassCard, SectionHeader } from "../ui/GlassCard";
 import { generateHeatmapData, getLanguageColor } from "../../lib/utils";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import FloatingShapes from "../ui/FloatingShapes";
@@ -32,10 +32,10 @@ const DashLangBar: React.FC<{ name: string; pct: number; index: number }> = ({ n
 };
 
 const AI_INSIGHTS = [
-  { icon: Cpu,        title: "Engineering Profile",  value: "Backend-Heavy",      description: "70% of repos use server-side languages (Java, C#, C++), indicating strong systems engineering DNA.",                               color: "from-dm-cyan to-dm-purple" },
-  { icon: TrendingUp, title: "Growth Trajectory",    value: "Rapidly Expanding",  description: "Progression from systems (C++) → enterprise (Java/Spring) → data science (Python) shows deliberate skill stacking.",               color: "from-emerald-500 to-teal-600" },
-  { icon: Zap,        title: "Domain Focus",         value: "Quant + AI",         description: "Trading journal + Big Data coursework signals a clear pivot toward quantitative finance and AI systems.",                            color: "from-dm-purple to-dm-cyan" },
-  { icon: Code2,      title: "Code Style",           value: "OOP Architect",      description: "Consistent use of object-oriented patterns across Java, C#, and C++ repos shows architectural maturity.",                           color: "from-dm-cyan to-dm-cyan-dim" },
+  { icon: Cpu,        title: "Engineering Profile",  value: "Backend-Heavy",      description: "70% of repos use server-side languages (Java, C#, C++), indicating strong systems engineering DNA." },
+  { icon: TrendingUp, title: "Growth Trajectory",    value: "Rapidly Expanding",  description: "Progression from systems (C++) → enterprise (Java/Spring) → data science (Python) shows deliberate skill stacking." },
+  { icon: Zap,        title: "Domain Focus",         value: "Quant + AI",         description: "Trading journal + Big Data coursework signals a clear pivot toward quantitative finance and AI systems." },
+  { icon: Code2,      title: "Code Style",           value: "OOP Architect",      description: "Consistent use of object-oriented patterns across Java, C#, and C++ repos shows architectural maturity." },
 ];
 
 const Counter: React.FC<{ value: number; suffix?: string; duration?: number }> = ({ value, suffix = "", duration = 1.5 }) => {
@@ -56,7 +56,7 @@ const Counter: React.FC<{ value: number; suffix?: string; duration?: number }> =
 
 const Heatmap: React.FC = () => {
   const data = generateHeatmapData();
-  const intensityColors = ["bg-dm-surface", "bg-dm-cyan/20", "bg-dm-cyan/40", "bg-dm-cyan/65", "bg-dm-cyan/90"];
+  const intensityColors = ["bg-dm-surface", "bg-dm-accent/20", "bg-dm-accent/40", "bg-dm-accent/65", "bg-dm-accent/90"];
   return (
     <div className="overflow-x-auto">
       <div className="flex gap-1 min-w-max">
@@ -82,13 +82,13 @@ const Heatmap: React.FC = () => {
 const Dashboard: React.FC = () => (
   <section id="dashboard" className="py-24 relative overflow-hidden">
     <div className="absolute inset-0 -z-10">
-      <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-dm-cyan/5 rounded-full blur-[120px]" />
+      <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-dm-accent/5 rounded-full blur-[120px]" />
       <div className="absolute bottom-1/4 right-1/3 w-[400px] h-[400px] bg-dm-purple/5 rounded-full blur-[120px]" />
     </div>
     <FloatingShapes section="dashboard" />
     <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <AnimatedSection>
-        <SectionHeader tag="GitHub Dashboard" title={<>Code <GradientText>Intelligence</GradientText></>} subtitle="Live GitHub analytics and AI-powered insights about my engineering profile and coding patterns." />
+        <SectionHeader tag="GitHub Dashboard" title="Code Intelligence" subtitle="Live GitHub analytics and AI-powered insights about my engineering profile and coding patterns." />
       </AnimatedSection>
 
       <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -101,14 +101,14 @@ const Dashboard: React.FC = () => (
           const Icon = stat.icon;
           return (
             <StaggerItem key={stat.label}>
-              <GlassCard className="p-5" gradient="from-dm-cyan to-dm-purple">
+              <GlassCard className="p-5">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-dm-cyan/10 border border-dm-cyan/30 flex items-center justify-center">
-                    <Icon size={16} className="text-dm-cyan" />
+                  <div className="icon-tile w-8 h-8 rounded-lg">
+                    <Icon size={16} aria-hidden="true" />
                   </div>
                   <span className="text-dm-text-dim text-sm font-mono">{stat.label}</span>
                 </div>
-                <div className="text-3xl font-bold text-dm-cyan font-mono"><Counter value={stat.value} suffix={stat.suffix} /></div>
+                <div className="text-3xl font-semibold text-dm-text tabular-nums"><Counter value={stat.value} suffix={stat.suffix} /></div>
               </GlassCard>
             </StaggerItem>
           );
@@ -124,8 +124,8 @@ const Dashboard: React.FC = () => (
                 <p className="text-dm-text-dim text-sm font-mono mt-0.5">52-week heatmap</p>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-700/40">
-                <Activity size={12} className="text-emerald-400" />
-                <span className="text-emerald-400 text-xs font-mono">Active</span>
+                <Activity size={12} className="text-dm-emerald" />
+                <span className="text-dm-emerald text-xs font-mono">Active</span>
               </div>
             </div>
             <Heatmap />
@@ -135,14 +135,14 @@ const Dashboard: React.FC = () => (
         <AnimatedSection direction="right" delay={0.1}>
           <GlassCard className="p-6 h-full">
             <div className="flex items-center gap-2 mb-6">
-              <Star size={16} className="text-dm-cyan" />
+              <Star size={16} className="text-dm-accent" />
               <h3 className="text-dm-text font-semibold">Top Languages</h3>
             </div>
             <div className="space-y-3">
               {GITHUB_STATS.topLanguages.map((lang, i) => <DashLangBar key={lang.name} name={lang.name} pct={lang.pct} index={i} />)}
             </div>
             <a href={`https://github.com/${GITHUB_STATS.username}`} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-2 mt-6 pt-4 border-t border-dm-border text-dm-text-muted hover:text-dm-cyan text-sm font-mono transition-colors duration-200">
+              className="flex items-center gap-2 mt-6 pt-4 border-t border-dm-border text-dm-text-muted hover:text-dm-accent text-sm font-mono transition-colors duration-200">
               <Github size={14} />@{GITHUB_STATS.username}
             </a>
           </GlassCard>
@@ -152,7 +152,7 @@ const Dashboard: React.FC = () => (
       <AnimatedSection>
         <div className="flex items-center gap-3 mb-6">
           <div className="h-px flex-1 bg-dm-border" />
-          <div className="flex items-center gap-2 text-dm-cyan">
+          <div className="flex items-center gap-2 text-dm-accent">
             <Cpu size={14} />
             <span className="text-sm font-mono uppercase tracking-widest">AI Profile Analysis</span>
           </div>
@@ -165,9 +165,9 @@ const Dashboard: React.FC = () => (
           const Icon = insight.icon;
           return (
             <StaggerItem key={insight.title}>
-              <GlassCard className="p-5 h-full" gradient={insight.color}>
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${insight.color} flex items-center justify-center mb-3 shadow-lg`}>
-                  <Icon size={18} className="text-white" />
+              <GlassCard className="p-5 h-full">
+                <div className="icon-tile w-10 h-10 rounded-xl mb-3">
+                  <Icon size={18} aria-hidden="true" />
                 </div>
                 <p className="text-dm-text-muted text-xs font-mono uppercase tracking-wider mb-1">{insight.title}</p>
                 <p className="text-dm-text font-bold text-lg mb-2">{insight.value}</p>

@@ -15,7 +15,6 @@ export interface Project {
   liveUrl?: string;
   featured: boolean;
   highlight?: string; // Key achievement / differentiator
-  color: string; // accent color for card
 }
 
 export const projects: Project[] = [
@@ -32,7 +31,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ILYASSMOUMNI/quantcoreai",
     featured: true,
     highlight: "Algorithmic trading bot running 24/7 on Azure",
-    color: "from-yellow-500 to-amber-600",
   },
   {
     id: 2,
@@ -47,7 +45,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ILYASSMOUMNI/trading-journal",
     featured: true,
     highlight: "End-to-end quant analytics pipeline",
-    color: "from-emerald-500 to-teal-600",
   },
   {
     id: 3,
@@ -62,7 +59,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ILYASSMOUMNI/ramadania",
     featured: true,
     highlight: "Real-time CV object detection — built in 3 days",
-    color: "from-violet-600 to-purple-700",
   },
   {
     id: 4,
@@ -77,7 +73,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ILYASSMOUMNI/e-com",
     featured: false,
     highlight: "Enterprise-grade Spring Boot architecture",
-    color: "from-amber-600 to-amber-800",
   },
   {
     id: 5,
@@ -92,7 +87,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ILYASSMOUMNI/aeroport",
     featured: false,
     highlight: "Complex domain modeling & OOP",
-    color: "from-amber-700 to-stone-700",
   },
   {
     id: 6,
@@ -107,7 +101,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ILYASSMOUMNI/clubsportif",
     featured: false,
     highlight: "Systems programming & data structures",
-    color: "from-rose-500 to-pink-600",
   },
 ];
 
